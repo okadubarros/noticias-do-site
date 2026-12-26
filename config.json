@@ -1,0 +1,7 @@
+{
+  "base": "https://netlab.eco.ufrj.br",
+  "feed": "https://netlab.eco.ufrj.br/blog-feed.xml",
+  "paginas": ["https://netlab.eco.ufrj.br/blog", "https://netlab.eco.ufrj.br/blog/page/2"],
+  "nomes": ["carlos eduardo barros", "kadu barros"],
+  "ignorar": []
+}
