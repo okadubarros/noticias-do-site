@@ -1,7 +1,13 @@
 {
   "base": "https://netlab.eco.ufrj.br",
   "feed": "https://netlab.eco.ufrj.br/blog-feed.xml",
-  "paginas": ["https://netlab.eco.ufrj.br/blog", "https://netlab.eco.ufrj.br/blog/page/2"],
-  "nomes": ["carlos eduardo barros", "kadu barros"],
-  "ignorar": []
+  "paginas": [],
+  "nomes": [
+    "carlos eduardo barros",
+    "kadu barros"
+  ],
+  "ignorar": [],
+  "extras": [
+    "https://netlab.eco.ufrj.br/post/clique-para-comprar-a-cura-coordenador-de-projetos-do-netlab-abre-simp%C3%B3sio-de-oncobiologia-da-ufr"
+  ]
 }
