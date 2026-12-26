@@ -95,8 +95,19 @@ def midia(url):
 
 
 def imagem_deitada(url):
-    # a capa do blog vem em pé (960x1280); o site usa 16:9, cortando só embaixo
-    return re.sub(r"/v1/fill/w_\d+,h_\d+,al_\w+", "/v1/fill/w_672,h_378,al_t", url or "")
+    # a capa do blog vem em pé (960x1280); o site usa 16:9, cortando só embaixo.
+    # Se o servidor de imagens não aceitar o corte, fica a capa original.
+    nova = re.sub(r"/v1/fill/w_\d+,h_\d+,al_\w+", "/v1/fill/w_672,h_378,al_t", url or "")
+    if nova == url:
+        return url
+    try:
+        req = urllib.request.Request(nova, headers=UA)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            if r.status == 200 and r.headers.get("Content-Type", "").startswith("image/"):
+                return nova
+    except Exception as e:
+        print("corte da imagem recusado:", e)
+    return url
 
 
 def main():
