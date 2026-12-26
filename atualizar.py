@@ -53,6 +53,7 @@ def links_do_feed():
         data = (it.findtext("pubDate") or "").strip()
         if "/post/" in link:
             out.append((link, data))
+    print("feed:", len(out), "posts", out[0][0] if out else "")
     return out
 
 
@@ -110,6 +111,7 @@ def main():
             continue
         ja.add(link)
         cands.append((link, data))
+    print("para conferir:", len(cands))
     novos = []
     for link, data in cands:
         try:
@@ -117,7 +119,9 @@ def main():
         except Exception as e:
             print("não abriu:", link, e)
             continue
-        if not any(n in normal(texto(doc)) for n in nomes):
+        corpo = normal(texto(doc))
+        if not any(n in corpo for n in nomes):
+            print("sem o nome:", link.rsplit("/", 1)[-1][:60], "| tamanho do texto:", len(corpo))
             continue
         pt = meta(doc, "og:title")
         en = titulo_en(link) or ""
